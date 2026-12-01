@@ -1,3 +1,4 @@
+//uM
 const { query } = require('../config/db');
 
 const PUBLIC_USER_COLUMNS = 'id, full_name, email, phone, role, created_at, updated_at';
