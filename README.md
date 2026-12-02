@@ -125,7 +125,7 @@ Open `http://localhost:5173` in your browser.
   ```
 
 ### 2. Backend on Vercel (`backend/`)
-- Import `Abhiramporalu/smartmart` in Vercel and set **Root Directory** to `backend`.
+- Import `Abhiramporalu/nexomart` in Vercel and set **Root Directory** to `backend`.
 - `backend/api/index.js` and `backend/vercel.json` route all API traffic through Express as a Vercel Serverless Function.
 - Environment variables in Vercel (Backend project):
   - `NODE_ENV=production`
@@ -137,7 +137,7 @@ Open `http://localhost:5173` in your browser.
   - `CORS_ORIGINS=https://<your-frontend-project>.vercel.app,http://localhost:5173`
 
 ### 3. Frontend on Vercel (`frontend/`)
-- Import `Abhiramporalu/smartmart` as a second Vercel project and set **Root Directory** to `frontend`.
+- Import `Abhiramporalu/nexomart` as a second Vercel project and set **Root Directory** to `frontend`.
 - Framework Preset: **Vite** (`npm run build`, output directory `dist`).
 - `frontend/vercel.json` is included to rewrite SPA client routes to `/index.html`.
 - Environment variables in Vercel (Frontend project):
