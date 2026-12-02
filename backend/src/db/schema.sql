@@ -131,3 +131,53 @@ CREATE TRIGGER trg_cart_items_updated_at
   BEFORE UPDATE ON cart_items
   FOR EACH ROW
   EXECUTE FUNCTION set_updated_at();
+
+-- 6. Orders Table
+CREATE TABLE IF NOT EXISTS orders (
+  id SERIAL PRIMARY KEY,
+  order_number VARCHAR(32) NOT NULL UNIQUE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  status VARCHAR(30) NOT NULL DEFAULT 'confirmed'
+    CHECK (status IN ('pending', 'confirmed', 'shipped', 'delivered', 'cancelled')),
+  payment_method VARCHAR(30) NOT NULL DEFAULT 'cod'
+    CHECK (payment_method IN ('cod', 'upi', 'card')),
+  payment_status VARCHAR(30) NOT NULL DEFAULT 'pending'
+    CHECK (payment_status IN ('pending', 'paid', 'failed')),
+  shipping_name VARCHAR(120) NOT NULL,
+  shipping_phone VARCHAR(25) NOT NULL,
+  shipping_address TEXT NOT NULL,
+  shipping_city VARCHAR(80) NOT NULL,
+  shipping_state VARCHAR(80) NOT NULL,
+  shipping_postal_code VARCHAR(20) NOT NULL,
+  subtotal NUMERIC(10, 2) NOT NULL CHECK (subtotal >= 0),
+  shipping_fee NUMERIC(10, 2) NOT NULL DEFAULT 0 CHECK (shipping_fee >= 0),
+  discount_savings NUMERIC(10, 2) NOT NULL DEFAULT 0 CHECK (discount_savings >= 0),
+  total_amount NUMERIC(10, 2) NOT NULL CHECK (total_amount >= 0),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_orders_user_id_created ON orders (user_id, created_at DESC);
+
+DROP TRIGGER IF EXISTS trg_orders_updated_at ON orders;
+CREATE TRIGGER trg_orders_updated_at
+  BEFORE UPDATE ON orders
+  FOR EACH ROW
+  EXECUTE FUNCTION set_updated_at();
+
+-- 7. Order Items Table
+CREATE TABLE IF NOT EXISTS order_items (
+  id SERIAL PRIMARY KEY,
+  order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  product_id INTEGER REFERENCES products(id) ON DELETE SET NULL,
+  product_name VARCHAR(180) NOT NULL,
+  product_image TEXT NOT NULL,
+  selected_size VARCHAR(50) NOT NULL DEFAULT '',
+  selected_color VARCHAR(50) NOT NULL DEFAULT '',
+  unit_price NUMERIC(10, 2) NOT NULL CHECK (unit_price >= 0),
+  quantity INTEGER NOT NULL CHECK (quantity > 0),
+  line_total NUMERIC(10, 2) NOT NULL CHECK (line_total >= 0),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_order_items_order_id ON order_items (order_id);

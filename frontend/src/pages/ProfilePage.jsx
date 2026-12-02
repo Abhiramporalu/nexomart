@@ -7,6 +7,7 @@ import {
   User as UserIcon,
   LogOut,
   Calendar,
+  Package,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { useCart } from '../hooks/useCart';
@@ -108,6 +109,13 @@ export default function ProfilePage() {
                 >
                   <ShoppingCart className="h-4 w-4" />
                   View Cart
+                </Link>
+                <Link
+                  to="/orders"
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100"
+                >
+                  <Package className="h-4 w-4 text-emerald-600" />
+                  My Orders
                 </Link>
                 {isAdmin && (
                   <Link

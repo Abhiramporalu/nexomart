@@ -206,8 +206,15 @@ export default function CartPage() {
               )}
               <div className="flex items-center justify-between text-slate-600">
                 <dt>Shipping</dt>
-                <dd className="font-semibold text-emerald-600">Free</dd>
+                <dd className="font-semibold text-emerald-600">
+                  {summary.shipping_estimate === 0 ? 'Free' : formatPrice(summary.shipping_estimate)}
+                </dd>
               </div>
+              {summary.shipping_estimate > 0 && (
+                <p className="text-[11px] text-slate-500">
+                  Add {formatPrice(999 - summary.subtotal)} more for free shipping!
+                </p>
+              )}
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                 <dt className="text-base font-extrabold text-slate-900">Total Amount</dt>
                 <dd className="text-2xl font-extrabold text-slate-900">
@@ -219,21 +226,29 @@ export default function CartPage() {
             <div className="mt-6 space-y-3">
               {isAuthenticated ? (
                 <Link
-                  to="/products"
+                  to="/checkout"
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors"
                 >
-                  Continue Shopping
+                  Proceed to Checkout
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               ) : (
                 <Link
                   to="/login"
+                  state={{ from: { pathname: '/checkout' } }}
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors"
                 >
-                  Sign In to Save Cart
+                  Sign In to Buy Now
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               )}
+
+              <Link
+                to="/products"
+                className="w-full inline-flex items-center justify-center rounded-xl border border-slate-200 px-5 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+              >
+                Continue Shopping
+              </Link>
 
               <div className="flex items-center justify-center gap-1.5 text-xs text-slate-400 pt-1">
                 <ShieldCheck className="h-4 w-4 text-emerald-600" />

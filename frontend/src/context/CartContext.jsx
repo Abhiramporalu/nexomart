@@ -50,6 +50,8 @@ function buildGuestCart(items) {
 
   subtotal = Number(subtotal.toFixed(2));
   const discountSavings = Number(Math.max(0, originalTotal - subtotal).toFixed(2));
+  const shippingEstimate = subtotal > 0 && subtotal < 999 ? 99 : 0;
+  const total = Number((subtotal + shippingEstimate).toFixed(2));
 
   return {
     id: null,
@@ -60,8 +62,8 @@ function buildGuestCart(items) {
       unique_items: normalizedItems.length,
       subtotal,
       discount_savings: discountSavings,
-      shipping_estimate: 0,
-      total: subtotal,
+      shipping_estimate: shippingEstimate,
+      total,
     },
   };
 }

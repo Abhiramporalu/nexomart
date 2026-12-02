@@ -241,6 +241,49 @@ const updateCartItemRules = [
     .withMessage('Quantity must be between 1 and 99.'),
 ];
 
+const createOrderRules = [
+  body('shipping_name')
+    .trim()
+    .notEmpty()
+    .withMessage('Recipient full name is required.')
+    .isLength({ min: 2, max: 120 })
+    .withMessage('Recipient name must be between 2 and 120 characters.'),
+  body('shipping_phone')
+    .trim()
+    .notEmpty()
+    .withMessage('Phone number is required for delivery updates.')
+    .matches(/^[+\d\s()-]{7,25}$/)
+    .withMessage('Please enter a valid phone number.'),
+  body('shipping_address')
+    .trim()
+    .notEmpty()
+    .withMessage('Street address is required.')
+    .isLength({ min: 5, max: 500 })
+    .withMessage('Please enter a complete street address.'),
+  body('shipping_city')
+    .trim()
+    .notEmpty()
+    .withMessage('City is required.')
+    .isLength({ min: 2, max: 80 })
+    .withMessage('City must be between 2 and 80 characters.'),
+  body('shipping_state')
+    .trim()
+    .notEmpty()
+    .withMessage('State is required.')
+    .isLength({ min: 2, max: 80 })
+    .withMessage('State must be between 2 and 80 characters.'),
+  body('shipping_postal_code')
+    .trim()
+    .notEmpty()
+    .withMessage('PIN / Postal code is required.')
+    .isLength({ min: 4, max: 20 })
+    .withMessage('PIN / Postal code must be between 4 and 20 characters.'),
+  body('payment_method')
+    .optional()
+    .isIn(['cod', 'upi', 'card'])
+    .withMessage('Payment method must be cod, upi, or card.'),
+];
+
 module.exports = {
   PASSWORD_POLICY_REGEX,
   registerRules,
@@ -251,4 +294,5 @@ module.exports = {
   searchQueryRules,
   addToCartRules,
   updateCartItemRules,
+  createOrderRules,
 };

@@ -9,6 +9,7 @@ import {
   X,
   ShieldCheck,
   ChevronDown,
+  Package,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { useAuth } from '../hooks/useAuth';
@@ -148,6 +149,14 @@ export default function Navbar() {
                       <User className="h-4 w-4 text-slate-400" />
                       My Profile
                     </Link>
+                    <Link
+                      to="/orders"
+                      onClick={() => setProfileMenuOpen(false)}
+                      className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                    >
+                      <Package className="h-4 w-4 text-slate-400" />
+                      My Orders
+                    </Link>
                     {isAdmin && (
                       <Link
                         to="/admin/products"
@@ -254,6 +263,14 @@ export default function Navbar() {
                   >
                     <User className="h-4 w-4 text-emerald-600" />
                     {user.full_name}
+                  </Link>
+                  <Link
+                    to="/orders"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    <Package className="h-4 w-4 text-emerald-600" />
+                    My Orders
                   </Link>
                   {isAdmin && (
                     <Link

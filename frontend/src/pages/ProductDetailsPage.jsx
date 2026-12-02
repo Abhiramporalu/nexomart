@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -9,17 +9,21 @@ import {
   ShoppingCart,
   Star,
   AlertTriangle,
+  Zap,
 } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { fetchProductById } from '../services/productService';
 import { getErrorMessage } from '../services/api';
 import { useCart } from '../hooks/useCart';
+import { useAuth } from '../hooks/useAuth';
 import { calculateDiscountPercent, formatPrice, getColorHex } from '../utils/formatters';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { addToCart } = useCart();
+  const { isAuthenticated } = useAuth();
 
   const [product, setProduct] = useState(null);
   const [relatedProducts, setRelatedProducts] = useState([]);
@@ -107,6 +111,21 @@ export default function ProductDetailsPage() {
       selected_color: selectedColor,
     });
     setAdding(false);
+  };
+
+  const handleBuyNow = async () => {
+    if (!inStock || quantity < 1 || quantity > product.stock_quantity) return;
+    setAdding(true);
+    const added = await addToCart(product, quantity, {
+      selected_size: selectedSize,
+      selected_color: selectedColor,
+    });
+    setAdding(false);
+    if (added) {
+      navigate(isAuthenticated ? '/checkout' : '/login', {
+        state: isAuthenticated ? undefined : { from: { pathname: '/checkout' } },
+      });
+    }
   };
 
   return (
@@ -355,15 +374,24 @@ export default function ProductDetailsPage() {
                 </div>
               </div>
 
-              <div className="flex-1 min-w-[200px] pt-5">
+              <div className="flex-1 min-w-[240px] pt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   disabled={!inStock || adding}
                   onClick={handleAddToCart}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-600 bg-white px-5 py-3.5 text-sm font-bold text-emerald-700 hover:bg-emerald-50 disabled:border-slate-300 disabled:text-slate-400 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   <ShoppingCart className="h-5 w-5" />
-                  {!inStock ? 'Out of Stock' : adding ? 'Adding to Cart...' : 'Add to Cart'}
+                  {!inStock ? 'Out of Stock' : adding ? 'Adding...' : 'Add to Cart'}
+                </button>
+                <button
+                  type="button"
+                  disabled={!inStock || adding}
+                  onClick={handleBuyNow}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                >
+                  <Zap className="h-4 w-4" />
+                  Buy Now
                 </button>
               </div>
             </div>

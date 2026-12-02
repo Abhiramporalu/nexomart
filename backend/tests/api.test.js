@@ -15,9 +15,13 @@ function createMockPool() {
   let productSeq = 1;
   let cartSeq = 1;
   let cartItemSeq = 1;
+  let orderSeq = 1;
+  let orderItemSeq = 1;
 
   const state = {
     users: [],
+    orders: [],
+    order_items: [],
     categories: [
       {
         id: 1,
@@ -319,6 +323,106 @@ function createMockPool() {
       return { rows: [{ id: removed.id }], rowCount: 1 };
     }
 
+    // Orders
+    if (normalized.startsWith('SELECT id FROM carts WHERE user_id = $1')) {
+      const cart = state.carts.find((c) => c.user_id === Number(params[0]));
+      return { rows: cart ? [{ id: cart.id }] : [], rowCount: cart ? 1 : 0 };
+    }
+
+    if (normalized.includes('FROM cart_items ci INNER JOIN products p ON p.id = ci.product_id WHERE ci.cart_id = $1')) {
+      const rows = state.cart_items
+        .filter((ci) => ci.cart_id === Number(params[0]))
+        .map((ci) => {
+          const p = state.products.find((prod) => prod.id === ci.product_id);
+          return {
+            cart_item_id: ci.id,
+            product_id: ci.product_id,
+            quantity: ci.quantity,
+            selected_size: ci.selected_size || '',
+            selected_color: ci.selected_color || '',
+            product_name: p.name,
+            product_image: p.image_url,
+            price: p.price,
+            discount_price: p.discount_price,
+            unit_price: p.discount_price ?? p.price,
+            stock_quantity: p.stock_quantity,
+          };
+        });
+      return { rows, rowCount: rows.length };
+    }
+
+    if (normalized.startsWith('INSERT INTO orders')) {
+      const order = {
+        id: orderSeq++,
+        order_number: params[0],
+        user_id: Number(params[1]),
+        status: 'confirmed',
+        payment_method: params[2],
+        payment_status: params[3],
+        shipping_name: params[4],
+        shipping_phone: params[5],
+        shipping_address: params[6],
+        shipping_city: params[7],
+        shipping_state: params[8],
+        shipping_postal_code: params[9],
+        subtotal: Number(params[10]),
+        shipping_fee: Number(params[11]),
+        discount_savings: Number(params[12]),
+        total_amount: Number(params[13]),
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+      state.orders.push(order);
+      return { rows: [{ id: order.id }], rowCount: 1 };
+    }
+
+    if (normalized.startsWith('INSERT INTO order_items')) {
+      const oi = {
+        id: orderItemSeq++,
+        order_id: Number(params[0]),
+        product_id: Number(params[1]),
+        product_name: params[2],
+        product_image: params[3],
+        selected_size: params[4],
+        selected_color: params[5],
+        unit_price: Number(params[6]),
+        quantity: Number(params[7]),
+        line_total: Number(params[8]),
+        created_at: new Date().toISOString(),
+      };
+      state.order_items.push(oi);
+      return { rows: [oi], rowCount: 1 };
+    }
+
+    if (normalized.startsWith('UPDATE products SET stock_quantity = stock_quantity - $1 WHERE id = $2')) {
+      const p = state.products.find((prod) => prod.id === Number(params[1]));
+      if (p) p.stock_quantity -= Number(params[0]);
+      return { rows: p ? [p] : [], rowCount: p ? 1 : 0 };
+    }
+
+    if (normalized.startsWith('DELETE FROM cart_items WHERE cart_id = $1')) {
+      state.cart_items = state.cart_items.filter((ci) => ci.cart_id !== Number(params[0]));
+      return { rows: [], rowCount: 0 };
+    }
+
+    if (normalized.startsWith('SELECT * FROM orders WHERE user_id = $1')) {
+      const rows = state.orders.filter((o) => o.user_id === Number(params[0]));
+      return { rows, rowCount: rows.length };
+    }
+
+    if (normalized.startsWith('SELECT * FROM orders WHERE id = $1 AND user_id = $2')) {
+      const rows = state.orders.filter(
+        (o) => o.id === Number(params[0]) && o.user_id === Number(params[1])
+      );
+      return { rows, rowCount: rows.length };
+    }
+
+    if (normalized.includes('FROM order_items WHERE order_id = ANY($1::int[])')) {
+      const ids = params[0] || [];
+      const rows = state.order_items.filter((oi) => ids.includes(oi.order_id));
+      return { rows, rowCount: rows.length };
+    }
+
     throw new Error(`Unhandled mock SQL query: ${normalized}`);
   }
 
@@ -504,5 +608,63 @@ describe('SmartMart REST API', () => {
       .set('Authorization', `Bearer ${customerToken}`);
     assert.equal(removeRes.status, 200);
     assert.equal(removeRes.body.data.cart.items.length, 0);
+  });
+
+  it('Orders API places order from cart, deducts stock, clears cart, and returns history', async () => {
+    // Empty cart should return 400
+    const emptyOrderRes = await request(app)
+      .post('/api/orders')
+      .set('Authorization', `Bearer ${customerToken}`)
+      .send({
+        shipping_name: 'Jane Doe',
+        shipping_phone: '+91 98765 43210',
+        shipping_address: '221B MG Road, Indiranagar',
+        shipping_city: 'Bengaluru',
+        shipping_state: 'Karnataka',
+        shipping_postal_code: '560038',
+        payment_method: 'upi',
+      });
+    assert.equal(emptyOrderRes.status, 400);
+
+    // Add 2 units of product 1 (stock is 5)
+    await request(app)
+      .post('/api/cart')
+      .set('Authorization', `Bearer ${customerToken}`)
+      .send({ product_id: 1, quantity: 2, selected_size: '256GB', selected_color: 'Ocean Blue' });
+
+    const orderRes = await request(app)
+      .post('/api/orders')
+      .set('Authorization', `Bearer ${customerToken}`)
+      .send({
+        shipping_name: 'Jane Doe',
+        shipping_phone: '+91 98765 43210',
+        shipping_address: '221B MG Road, Indiranagar',
+        shipping_city: 'Bengaluru',
+        shipping_state: 'Karnataka',
+        shipping_postal_code: '560038',
+        payment_method: 'upi',
+      });
+    assert.equal(orderRes.status, 201);
+    assert.equal(orderRes.body.data.order.status, 'confirmed');
+    assert.equal(orderRes.body.data.order.payment_status, 'paid');
+    assert.equal(orderRes.body.data.order.items.length, 1);
+    assert.equal(orderRes.body.data.order.items[0].selected_color, 'Ocean Blue');
+
+    // Stock deducted from 5 to 3
+    const prodRes = await request(app).get('/api/products/1');
+    assert.equal(prodRes.body.data.product.stock_quantity, 3);
+
+    // Cart cleared
+    const cartAfter = await request(app)
+      .get('/api/cart')
+      .set('Authorization', `Bearer ${customerToken}`);
+    assert.equal(cartAfter.body.data.cart.items.length, 0);
+
+    // Order history returns created order
+    const listRes = await request(app)
+      .get('/api/orders')
+      .set('Authorization', `Bearer ${customerToken}`);
+    assert.equal(listRes.status, 200);
+    assert.equal(listRes.body.data.orders.length, 1);
   });
 });
