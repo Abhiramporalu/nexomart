@@ -74,6 +74,12 @@ const COLOR_HEX_MAP = {
   'silver / brown strap': '#78350f',
   'rose gold / black': '#e11d48',
   'original botanical': '#10b981',
+  'natural oak': '#c89d66',
+  'walnut brown': '#5c4033',
+  'espresso brown': '#4b3621',
+  'natural bamboo': '#d6be8a',
+  'gold / green lens': '#b45309',
+  'silver / blue lens': '#0284c7',
 };
 
 export function getColorHex(colorName = '') {
