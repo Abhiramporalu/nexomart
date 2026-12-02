@@ -45,7 +45,7 @@ export default function Footer() {
             <BrandLogo />
           </div>
           <p className="text-sm text-slate-400 leading-relaxed">
-            SmartMart brings curated electronics, everyday apparel, home living essentials, and
+            NexoMart brings curated electronics, everyday apparel, home living essentials, and
             fitness gear together in one streamlined shopping experience.
           </p>
         </div>
@@ -106,8 +106,8 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-2.5">
               <Mail className="h-4 w-4 text-emerald-400 shrink-0" />
-              <a href="mailto:support@smartmart.com" className="hover:text-emerald-400">
-                support@smartmart.com
+              <a href="mailto:support@nexomart.com" className="hover:text-emerald-400">
+                support@nexomart.com
               </a>
             </li>
             <li className="flex items-center gap-2.5">
@@ -120,7 +120,7 @@ export default function Footer() {
 
       <div className="border-t border-slate-800 py-5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <p>&copy; {new Date().getFullYear()} SmartMart Inc. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} NexoMart Inc. All rights reserved.</p>
           <p>Powered by React, Express.js &amp; Neon PostgreSQL</p>
         </div>
       </div>

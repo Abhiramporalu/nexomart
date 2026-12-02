@@ -437,7 +437,7 @@ function createMockPool() {
   };
 }
 
-describe('SmartMart REST API', () => {
+describe('NexoMart REST API', () => {
   let mockPool;
   let customerToken;
   let adminToken;

@@ -9,7 +9,7 @@ async function startServer() {
   console.log(`Connected to PostgreSQL at ${dbCheck.current_time}`);
 
   const server = app.listen(env.port, () => {
-    console.log(`SmartMart API listening on port ${env.port} (${env.nodeEnv})`);
+    console.log(`NexoMart API listening on port ${env.port} (${env.nodeEnv})`);
   });
 
   const shutdown = async (signal) => {
@@ -25,6 +25,6 @@ async function startServer() {
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start SmartMart server:', err.message);
+  console.error('Failed to start NexoMart server:', err.message);
   process.exit(1);
 });

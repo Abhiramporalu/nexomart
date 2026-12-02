@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: smartmart-api
+    name: nexomart-api
     env: node
     plan: free
     rootDir: backend

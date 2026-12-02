@@ -59,8 +59,8 @@ export default function RegisterPage() {
         confirm_password: form.confirm_password,
       });
 
-      setSuccessMsg('Account created successfully! Redirecting to SmartMart...');
-      showSuccess('Welcome to SmartMart! Your account is ready.');
+      setSuccessMsg('Account created successfully! Redirecting to NexoMart...');
+      showSuccess('Welcome to NexoMart! Your account is ready.');
       setTimeout(() => navigate('/', { replace: true }), 800);
     } catch (err) {
       setServerError(getErrorMessage(err, 'Registration failed. Please check your details.'));
@@ -76,9 +76,9 @@ export default function RegisterPage() {
           <div className="mx-auto h-12 w-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
             <UserPlus className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Create your SmartMart account</h1>
+          <h1 className="text-2xl font-extrabold text-slate-900">Create your NexoMart account</h1>
           <p className="text-sm text-slate-500 mt-1">
-            Join SmartMart for synced carts and faster shopping.
+            Join NexoMart for synced carts and faster shopping.
           </p>
         </div>
 

@@ -7,8 +7,8 @@ function extractToken(req) {
   if (authHeader && authHeader.startsWith('Bearer ')) {
     return authHeader.slice(7).trim();
   }
-  if (req.cookies && req.cookies.smartmart_token) {
-    return req.cookies.smartmart_token;
+  if (req.cookies && req.cookies.nexomart_token) {
+    return req.cookies.nexomart_token;
   }
   return null;
 }

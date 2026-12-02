@@ -1,4 +1,4 @@
--- SmartMart PostgreSQL Database Schema (Neon PostgreSQL compatible)
+-- NexoMart PostgreSQL Database Schema (Neon PostgreSQL compatible)
 
 -- Helper function to automatically update updated_at timestamps
 CREATE OR REPLACE FUNCTION set_updated_at()

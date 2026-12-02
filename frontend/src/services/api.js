@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const TOKEN_STORAGE_KEY = 'smartmart_token';
+export const TOKEN_STORAGE_KEY = 'nexomart_token';
 
 function resolveApiBaseUrl() {
   const raw = (import.meta.env.VITE_API_URL || 'http://localhost:5001/api')

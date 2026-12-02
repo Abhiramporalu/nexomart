@@ -111,7 +111,7 @@ export default function HomePage() {
             <div className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
               <img
                 src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
-                alt="SmartMart curated storefront showcase"
+                alt="NexoMart curated storefront showcase"
                 className="h-96 w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-6">
@@ -245,7 +245,7 @@ export default function HomePage() {
               Member Perks
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold">
-              Create your SmartMart account today
+              Create your NexoMart account today
             </h2>
             <p className="text-sm sm:text-base text-emerald-50">
               Save your shopping cart across devices, track real-time stock, and enjoy seamless

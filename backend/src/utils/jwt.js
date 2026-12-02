@@ -15,7 +15,7 @@ function signToken(user) {
     env.jwtSecret,
     {
       expiresIn: env.jwtExpiresIn,
-      issuer: 'smartmart-api',
+      issuer: 'nexomart-api',
     }
   );
 }
@@ -26,7 +26,7 @@ function verifyToken(token) {
   }
 
   return jwt.verify(token, env.jwtSecret, {
-    issuer: 'smartmart-api',
+    issuer: 'nexomart-api',
   });
 }
 

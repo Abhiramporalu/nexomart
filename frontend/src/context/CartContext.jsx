@@ -11,7 +11,7 @@ import {
 
 export const CartContext = createContext(null);
 
-const GUEST_CART_KEY = 'smartmart_guest_cart';
+const GUEST_CART_KEY = 'nexomart_guest_cart';
 
 function readGuestItems() {
   try {

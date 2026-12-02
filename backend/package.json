@@ -1,7 +1,7 @@
 {
-  "name": "smartmart-backend",
+  "name": "nexomart-backend",
   "version": "1.0.0",
-  "description": "SmartMart E-Commerce REST API built with Node.js, Express, and PostgreSQL (Neon)",
+  "description": "NexoMart E-Commerce REST API built with Node.js, Express, and PostgreSQL (Neon)",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
@@ -17,7 +17,7 @@
     "postgresql",
     "neon",
     "rest-api",
-    "smartmart"
+    "nexomart"
   ],
   "license": "MIT",
   "dependencies": {

@@ -14,7 +14,7 @@ router.get('/health', async (_req, res) => {
     res.status(200).json({
       success: true,
       status: 'ok',
-      service: 'smartmart-api',
+      service: 'nexomart-api',
       database: 'connected',
       timestamp: dbStatus.current_time,
     });
@@ -22,7 +22,7 @@ router.get('/health', async (_req, res) => {
     res.status(503).json({
       success: false,
       status: 'degraded',
-      service: 'smartmart-api',
+      service: 'nexomart-api',
       database: 'disconnected',
       message: err.message,
     });

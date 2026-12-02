@@ -22,7 +22,7 @@ const register = asyncHandler(async (req, res) => {
     password,
   });
 
-  res.cookie('smartmart_token', token, getCookieOptions());
+  res.cookie('nexomart_token', token, getCookieOptions());
   res.status(201).json({
     success: true,
     message: 'Registration successful.',
@@ -34,7 +34,7 @@ const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
   const { user, token } = await authService.loginUser({ email, password });
 
-  res.cookie('smartmart_token', token, getCookieOptions());
+  res.cookie('nexomart_token', token, getCookieOptions());
   res.status(200).json({
     success: true,
     message: 'Login successful.',
@@ -44,7 +44,7 @@ const login = asyncHandler(async (req, res) => {
 
 const logout = asyncHandler(async (_req, res) => {
   const isProd = env.nodeEnv === 'production';
-  res.clearCookie('smartmart_token', {
+  res.clearCookie('nexomart_token', {
     httpOnly: true,
     secure: isProd,
     sameSite: isProd ? 'none' : 'lax',

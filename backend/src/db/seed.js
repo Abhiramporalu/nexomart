@@ -364,7 +364,7 @@ async function seed() {
     await pool.query(
       `INSERT INTO users (full_name, email, phone, password_hash, role)
        VALUES ($1, $2, $3, $4, 'admin')`,
-      ['SmartMart Administrator', adminEmail, '+1-800-555-0199', passwordHash]
+      ['NexoMart Administrator', adminEmail, '+1-800-555-0199', passwordHash]
     );
     console.log(`Seeded admin account: ${adminEmail}`);
   } else {

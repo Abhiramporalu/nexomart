@@ -1,6 +1,6 @@
-# SmartMart — Full-Stack E-Commerce Web Application
+# NexoMart — Full-Stack E-Commerce Web Application
 
-SmartMart is a responsive, full-stack e-commerce application built with **React**, **Node.js / Express**, and **Neon PostgreSQL**. It features JWT authentication, role-based access control (`customer` and `admin`), dynamic product catalog browsing/search/filtering/sorting/pagination, product detail pages with live stock validation, and a persistent shopping cart backed by PostgreSQL (with automatic `localStorage` guest cart sync on login).
+NexoMart is a responsive, full-stack e-commerce application built with **React**, **Node.js / Express**, and **Neon PostgreSQL**. It features JWT authentication, role-based access control (`customer` and `admin`), dynamic product catalog browsing/search/filtering/sorting/pagination, product detail pages with live stock validation, and a persistent shopping cart backed by PostgreSQL (with automatic `localStorage` guest cart sync on login).
 
 ---
 
@@ -35,7 +35,7 @@ Smartmart/
 │   └── package.json
 ├── frontend/
 │   ├── src/
-│   │   ├── assets/        # SmartMart SVG logo
+│   │   ├── assets/        # NexoMart SVG logo
 │   │   ├── components/    # Navbar, Footer, ProductCard, ProtectedRoute, etc.
 │   │   ├── context/       # AuthContext, CartContext, ToastContext
 │   │   ├── hooks/         # useAuth, useCart, useToast
@@ -89,7 +89,7 @@ cp .env.example .env
 Verify `frontend/.env` has:
 ```env
 VITE_API_URL=http://localhost:5001/api
-VITE_APP_NAME=SmartMart
+VITE_APP_NAME=NexoMart
 ```
 Install dependencies and start Vite:
 ```bash
@@ -142,7 +142,7 @@ Open `http://localhost:5173` in your browser.
 - `frontend/vercel.json` is included to rewrite SPA client routes to `/index.html`.
 - Environment variables in Vercel (Frontend project):
   - `VITE_API_URL=https://<your-backend-project>.vercel.app/api`
-  - `VITE_APP_NAME=SmartMart`
+  - `VITE_APP_NAME=NexoMart`
 - After the Frontend deploys, copy its `.vercel.app` URL into the Backend Vercel project's `FRONTEND_URL` and `CORS_ORIGINS` env variables and redeploy the Backend project.
 
 ---

@@ -52,7 +52,7 @@ app.use('/api', apiLimiter);
 app.get('/', (_req, res) => {
   res.status(200).json({
     success: true,
-    message: 'Welcome to SmartMart E-Commerce REST API',
+    message: 'Welcome to NexoMart E-Commerce REST API',
     health: '/api/health',
   });
 });

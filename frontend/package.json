@@ -1,9 +1,9 @@
 {
-  "name": "smartmart-frontend",
+  "name": "nexomart-frontend",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "SmartMart E-Commerce Frontend built with React, Vite, React Router, Axios, and Tailwind CSS",
+  "description": "NexoMart E-Commerce Frontend built with React, Vite, React Router, Axios, and Tailwind CSS",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

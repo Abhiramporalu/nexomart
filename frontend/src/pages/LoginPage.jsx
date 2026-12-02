@@ -61,7 +61,7 @@ export default function LoginPage() {
           <div className="mx-auto h-12 w-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
             <LogIn className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Sign in to SmartMart</h1>
+          <h1 className="text-2xl font-extrabold text-slate-900">Sign in to NexoMart</h1>
           <p className="text-sm text-slate-500 mt-1">
             Access your saved cart and account profile.
           </p>

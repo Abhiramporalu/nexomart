@@ -1,4 +1,4 @@
-# SmartMart REST API Documentation
+# NexoMart REST API Documentation
 
 Base URL (Local): `http://localhost:5001/api`  
 Base URL (Production): `https://<your-backend-domain>/api`
@@ -38,7 +38,7 @@ Verifies Express API and Neon PostgreSQL database connectivity.
 
 Protected endpoints accept either:
 - Header: `Authorization: Bearer <jwt_token>`
-- HTTP-only cookie: `smartmart_token`
+- HTTP-only cookie: `nexomart_token`
 
 ### `POST /api/auth/register`
 Registers a new customer account (rate-limited).

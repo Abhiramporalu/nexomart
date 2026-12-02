@@ -398,7 +398,7 @@ export default function ProductDetailsPage() {
 
             <div className="flex items-center gap-2 text-xs text-slate-500 pt-1">
               <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>1-year SmartMart warranty &amp; 30-day free returns included.</span>
+              <span>1-year NexoMart warranty &amp; 30-day free returns included.</span>
             </div>
           </div>
         </div>
