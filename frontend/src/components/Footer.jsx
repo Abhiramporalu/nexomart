@@ -102,7 +102,7 @@ export default function Footer() {
           <ul className="space-y-3 text-sm text-slate-400">
             <li className="flex items-start gap-2.5">
               <MapPin className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-              <span>450 Market Street, Suite 300, San Francisco, CA 94105</span>
+              <span>2-428-53-A3, Balaji Complex, Nandyal</span>
             </li>
             <li className="flex items-center gap-2.5">
               <Mail className="h-4 w-4 text-emerald-400 shrink-0" />
@@ -112,7 +112,7 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-2.5">
               <Phone className="h-4 w-4 text-emerald-400 shrink-0" />
-              <span>+1 (800) 555-0199</span>
+              <span>+91 8500783009</span>
             </li>
           </ul>
         </div>
