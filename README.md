@@ -124,25 +124,26 @@ Open `http://localhost:5173` in your browser.
   DATABASE_URL="your_neon_url" JWT_SECRET="your_secret" npm --prefix backend run db:setup
   ```
 
-### 2. Backend (Render or Railway)
-- **Render:** Connect the repository and select `backend` as the Root Directory (or use `backend/render.yaml`).
-  - Build command: `npm install`
-  - Start command: `npm run db:migrate && npm start`
-  - Environment variables:
-    - `NODE_ENV=production`
-    - `DATABASE_URL=<neon-connection-string>`
-    - `JWT_SECRET=<strong-random-secret>`
-    - `CORS_ORIGINS=https://<your-vercel-app>.vercel.app`
-    - `FRONTEND_URL=https://<your-vercel-app>.vercel.app`
-- **Railway:** Deploy `backend/` using `backend/railway.json` and the same environment variables above.
+### 2. Backend on Vercel (`backend/`)
+- Import `Abhiramporalu/smartmart` in Vercel and set **Root Directory** to `backend`.
+- `backend/api/index.js` and `backend/vercel.json` route all API traffic through Express as a Vercel Serverless Function.
+- Environment variables in Vercel (Backend project):
+  - `NODE_ENV=production`
+  - `DATABASE_URL=<neon-connection-string>`
+  - `DB_SSL_DISABLE=false`
+  - `JWT_SECRET=<strong-random-secret>`
+  - `JWT_EXPIRES_IN=7d`
+  - `FRONTEND_URL=https://<your-frontend-project>.vercel.app`
+  - `CORS_ORIGINS=https://<your-frontend-project>.vercel.app,http://localhost:5173`
 
-### 3. Frontend (Vercel)
-- Import the repository in Vercel and set **Root Directory** to `frontend`.
+### 3. Frontend on Vercel (`frontend/`)
+- Import `Abhiramporalu/smartmart` as a second Vercel project and set **Root Directory** to `frontend`.
 - Framework Preset: **Vite** (`npm run build`, output directory `dist`).
 - `frontend/vercel.json` is included to rewrite SPA client routes to `/index.html`.
-- Set Environment Variable in Vercel:
-  - `VITE_API_URL=https://<your-render-or-railway-domain>/api`
-- After Vercel deploys, copy your production `.vercel.app` URL into the backend's `CORS_ORIGINS` env variable and redeploy/restart the backend.
+- Environment variables in Vercel (Frontend project):
+  - `VITE_API_URL=https://<your-backend-project>.vercel.app/api`
+  - `VITE_APP_NAME=SmartMart`
+- After the Frontend deploys, copy its `.vercel.app` URL into the Backend Vercel project's `FRONTEND_URL` and `CORS_ORIGINS` env variables and redeploy the Backend project.
 
 ---
 
