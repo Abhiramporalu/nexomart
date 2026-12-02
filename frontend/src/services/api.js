@@ -2,8 +2,15 @@ import axios from 'axios';
 
 export const TOKEN_STORAGE_KEY = 'smartmart_token';
 
+function resolveApiBaseUrl() {
+  const raw = (import.meta.env.VITE_API_URL || 'http://localhost:5001/api')
+    .trim()
+    .replace(/\/+$/, '');
+  return raw.endsWith('/api') ? raw : `${raw}/api`;
+}
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5001/api',
+  baseURL: resolveApiBaseUrl(),
   withCredentials: true,
   timeout: 15000,
   headers: {
