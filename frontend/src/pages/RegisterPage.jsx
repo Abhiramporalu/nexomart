@@ -235,6 +235,13 @@ export default function RegisterPage() {
             Log In
           </Link>
         </p>
+        <p className="mt-2 text-center text-xs text-slate-400">
+          Just reviewing? Try the{' '}
+          <Link to="/login" className="font-semibold text-emerald-600 hover:underline">
+            1-click Demo Customer Login
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

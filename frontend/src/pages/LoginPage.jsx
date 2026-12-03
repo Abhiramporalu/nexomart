@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, LogIn } from 'lucide-react';
+import { Eye, EyeOff, LogIn, Sparkles } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../hooks/useToast';
 import { getErrorMessage } from '../services/api';
@@ -49,6 +49,24 @@ export default function LoginPage() {
       navigate(redirectTo, { replace: true });
     } catch (err) {
       setServerError(getErrorMessage(err, 'Invalid email or password.'));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setServerError('');
+    setFieldErrors({});
+    setSubmitting(true);
+    try {
+      const user = await login({
+        email: 'demo@smartmart.com',
+        password: 'Demo@SmartMart2026!',
+      });
+      showSuccess(`Signed in as Demo Customer (${user.full_name})!`);
+      navigate(redirectTo, { replace: true });
+    } catch (err) {
+      setServerError(getErrorMessage(err, 'Demo account login failed.'));
     } finally {
       setSubmitting(false);
     }
@@ -134,7 +152,29 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800">
+              <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
+              Reviewer / Guest Demo
+            </span>
+            <span className="text-[11px] font-medium text-emerald-700">Customer Account</span>
+          </div>
+          <p className="text-xs text-slate-600">
+            Email: <code className="font-semibold text-slate-900">demo@smartmart.com</code> &bull;
+            Password: <code className="font-semibold text-slate-900">Demo@SmartMart2026!</code>
+          </p>
+          <button
+            type="button"
+            disabled={submitting}
+            onClick={handleDemoLogin}
+            className="w-full rounded-xl border border-emerald-600 bg-white px-4 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-600 hover:text-white disabled:opacity-50 transition-colors cursor-pointer"
+          >
+            {submitting ? 'Signing In...' : '1-Click Demo Customer Login'}
+          </button>
+        </div>
+
+        <p className="mt-5 text-center text-sm text-slate-500">
           Don&apos;t have an account?{' '}
           <Link to="/register" className="font-bold text-emerald-600 hover:text-emerald-700">
             Create one

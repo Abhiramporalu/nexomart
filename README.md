@@ -1,6 +1,28 @@
 # NexoMart — Full-Stack E-Commerce Web Application
 
-NexoMart is a responsive, full-stack e-commerce application built with **React**, **Node.js / Express**, and **Neon PostgreSQL**. It features JWT authentication, role-based access control (`customer` and `admin`), dynamic product catalog browsing/search/filtering/sorting/pagination, product detail pages with live stock validation, and a persistent shopping cart backed by PostgreSQL (with automatic `localStorage` guest cart sync on login).
+NexoMart is a responsive, full-stack e-commerce application built with **React**, **Node.js / Express**, and **Neon PostgreSQL**. It features JWT authentication, role-based access control (`customer` and `admin`), dynamic product catalog browsing/search/filtering/sorting/pagination, interactive size/colour variant selection with colour-specific image switching, a persistent shopping cart backed by PostgreSQL (with automatic `localStorage` guest cart sync on login), and transactional checkout with order history.
+
+---
+
+## Quick Demo Access (For Reviewers & Interviewers)
+
+Want to test the live application without creating a new account?
+
+1. Open the **Log In** page (`/login`).
+2. Click **"1-Click Demo Customer Login"** (or enter the credentials below):
+   - **Email:** `demo@smartmart.com`
+   - **Password:** `Demo@SmartMart2026!`
+3. Browse products across all 6 categories, switch sizes & colours, test **Add to Cart** / **Buy Now**, complete a simulated **Checkout** (`UPI` / `Card` / `COD`), and view your receipt under **My Orders** (`/orders`).
+
+---
+
+## Key Features
+
+- **Catalog & Search:** Category filtering, full-text search across product names/descriptions/categories, sorting (`newest`, `price_asc`, `price_desc`, `rating`), and backend-driven pagination.
+- **Product Variants:** Interactive size/variant pills and colour swatches with support for colour-specific product image switching.
+- **Persistent Cart & Guest Sync:** Logged-in carts persist to PostgreSQL (`carts` & `cart_items`); guest carts persist in `localStorage` and automatically merge on login/registration.
+- **Transactional Checkout & Orders:** Atomic order creation inside PostgreSQL transactions (`FOR UPDATE` row locking), stock validation & deduction, shipping calculation, and order receipts.
+- **Admin CRUD & Security:** Role-based access control (`admin` vs `customer`), `bcrypt` password hashing, `helmet`, CORS origin protection, `express-rate-limit`, and parameterized `pg` SQL queries.
 
 ---
 
@@ -8,14 +30,14 @@ NexoMart is a responsive, full-stack e-commerce application built with **React**
 
 - **Frontend:** React 19, Vite, React Router DOM v7, Axios, Tailwind CSS v4, Lucide Icons
 - **Backend:** Node.js, Express.js, JWT (`jsonwebtoken`), `bcrypt`, `express-validator`, `helmet`, `cors`, `express-rate-limit`
-- **Database:** PostgreSQL hosted on **Neon** using the `pg` driver with parameterized SQL queries
+- **Database & Hosting:** PostgreSQL hosted on **Neon** (`pg`), deployed on **Vercel**
 
 ---
 
 ## Project Structure
 
 ```text
-Smartmart/
+nexomart/
 ├── backend/
 │   ├── src/
 │   │   ├── config/        # Environment validation & Neon PostgreSQL pool
